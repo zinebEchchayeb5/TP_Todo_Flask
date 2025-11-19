@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Liste des tâches</h2>
+
+<!-- Formulaire d’ajout -->
+<form id="addForm" action="{{ url_for('add_task') }}" method="POST">
+    <input type="text" name="title" id="title" placeholder="Nouvelle tâche...">
+    <button type="submit">Ajouter</button>
+</form>
+
+<div id="clientError" class="error"></div>
+
+<!-- Affichage des tâches -->
+{% if tasks %}
+<ul id="taskList">
+    {% for task in tasks %}
+    <li class="{% if task.done %}done{% endif %}">
+        <span>{{ task.title }}</span>
+
+        {% if not task.done %}
+            <a href="{{ url_for('done', task_id=task.id) }}">Terminer</a>
+        {% else %}
+            <span class="termine">✔ Terminé</span>
+        {% endif %}
+
+        <form class="deleteForm" action="{{ url_for('delete', task_id=task.id) }}" method="POST">
+            <button class="deleteBtn" type="submit">Supprimer</button>
+        </form>
+    </li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>Aucune tâche pour le moment.</p>
+{% endif %}
+
+{% endblock %}
